@@ -4,10 +4,7 @@ This project provides the Khronos official Vulkan ICD desktop loader for Windows
 
 ## CI Build Status
 
-| Platform | Build Status |
-|:--------:|:------------:|
-| Linux/MacOS | [![Build Status](https://travis-ci.org/KhronosGroup/Vulkan-Loader.svg?branch=master)](https://travis-ci.org/KhronosGroup/Vulkan-Loader) |
-| Windows |[![Build status](https://ci.appveyor.com/api/projects/status/l93pu0w90tui708m?svg=true)](https://ci.appveyor.com/project/Khronoswebmaster/vulkan-loader/branch/master) |
+[![Build Status](https://github.com/KhronosGroup/Vulkan-Loader/workflows/CI%20Build/badge.svg?branch=master)](https://github.com/KhronosGroup/Vulkan-Loader/actions)
 
 ## Introduction
 
@@ -22,14 +19,14 @@ There is also a separate loader, maintained by Google, which is used on Android.
 
 The following components are available in this repository:
 
-- [Vulkan header files (Vulkan-Headers submodule)](https://github.com/KhronosGroup/Vulkan-Headers)
 - [ICD Loader](loader/)
-- [Loader Documentation](loader/LoaderAndLayerInterface.md)
+- [Loader Documentation](docs/LoaderInterfaceArchitecture.md)
 - [Tests](tests/)
 
 ## Contact Information
 
-- [Lenny Komow](mailto:lenny@lunarg.com)
+- [Charles Giessen](mailto:charles@lunarg.com)
+- [Mark Young](mailto:marky@lunarg.com)
 
 ## Information for Developing or Contributing
 
@@ -43,7 +40,7 @@ management details.
 Includes directions for building all components.
 
 Architecture and interface information for the loader is in
-[loader/LoaderAndLayerInterface.md](loader/LoaderAndLayerInterface.md).
+[docs/LoaderInterfaceArchitecture.md](docs/LoaderInterfaceArchitecture.md).
 
 ## Version Tagging Scheme
 
@@ -57,8 +54,6 @@ This scheme was adopted following the 1.1.96 Vulkan specification release.
 
 This work is released as open source under a Apache-style license from Khronos
 including a Khronos copyright.
-
-See COPYRIGHT.txt for a full list of licenses used in this repository.
 
 ## Acknowledgements
 
