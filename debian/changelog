@@ -1,3 +1,9 @@
+vulkan-loader (1.3.275.0-ok2) nile; urgency=medium
+
+  * Fix the compiler problem. 
+
+ -- liyang <liyang01@kylinos.cn>  Wed, 08 May 2024 10:51:16 +0800
+
 vulkan-loader (1.3.275.0-ok1) nile; urgency=medium
 
   * Sync upstream version.
