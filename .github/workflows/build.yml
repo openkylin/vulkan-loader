@@ -42,7 +42,7 @@ jobs:
                 config: [ Debug, Release ]
                 os: [ ubuntu-20.04, ubuntu-22.04 ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - uses: actions/setup-python@v5
               with:
                 python-version: '3.7'
@@ -74,14 +74,14 @@ jobs:
     codegen:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v5
         - run: scripts/update_deps.py --dir ext --no-build
         - run: scripts/generate_source.py --verify ext/Vulkan-Headers/registry/
 
     linux-no-asm:
         runs-on: ubuntu-22.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - run: sudo apt update
             - run: sudo apt install --yes --no-install-recommends libwayland-dev libxrandr-dev
             - run: |
@@ -103,7 +103,7 @@ jobs:
             matrix:
                 config: [ Debug, Release ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - uses: actions/setup-python@v5
               with:
                 python-version: '3.7'
@@ -138,7 +138,7 @@ jobs:
     linux-32-no-asm:
         runs-on: ubuntu-22.04
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - uses: actions/setup-python@v5
               with:
                 python-version: '3.7'
@@ -176,7 +176,7 @@ jobs:
                 arch: [ Win32, x64 ]
                 config: [ Debug, Release ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - run: |
                 cmake -S. -B build `
                 -D BUILD_TESTS=ON `
@@ -194,7 +194,7 @@ jobs:
             matrix:
                 arch: [ Win32, x64 ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - run: |
                 cmake -S. -B build `
                 -D BUILD_TESTS=ON `
@@ -214,7 +214,7 @@ jobs:
             compiler: [ clang, clang-cl ]
             config: [ Debug, Release ]
       steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@v5
           - uses: ilammy/msvc-dev-cmd@v1
           - run: |
               cmake -S. -B build `
@@ -236,7 +236,7 @@ jobs:
                 config: [ Debug, Release ]
                 static_build: [ APPLE_STATIC_LOADER=ON, APPLE_STATIC_LOADER=OFF ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - uses: actions/setup-python@v5
               with:
                 python-version: '3.7'
@@ -264,7 +264,7 @@ jobs:
           matrix:
             CMAKE_SYSTEM_NAME: [ iOS, tvOS ]
       steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@v5
           - uses: actions/setup-python@v5
             with:
               python-version: '3.7'
@@ -296,7 +296,7 @@ jobs:
                 static: [ 'ON', 'OFF' ]
                 generator: [ Ninja, Xcode ]
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
             - uses: actions/setup-python@v5
               with:
                 python-version: '3.7'
@@ -324,7 +324,7 @@ jobs:
     chromium:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v5
         - run: scripts/gn/gn.py
 
     mingw:
@@ -333,7 +333,7 @@ jobs:
         run:
           shell: bash
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v5
         - uses: actions/setup-python@v5
           with:
             python-version: '3.8'
@@ -359,7 +359,7 @@ jobs:
         run:
           shell: bash
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v5
         - uses: actions/setup-python@v5
           with:
             python-version: '3.8'
@@ -380,7 +380,7 @@ jobs:
         run:
           shell: bash
       steps:
-        - uses: actions/checkout@v4
+        - uses: actions/checkout@v5
         - uses: lukka/get-cmake@latest
         - run: |
             cmake -S. -B build \
